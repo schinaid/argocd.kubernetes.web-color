@@ -1,18 +1,37 @@
+#versao da api
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
+  #nome do objeto
   name: webcolor
+  #namespace do objeto
   namespace: argocd
   labels:
     curso: GitOps
 spec:
+  #projeto 
   project: default
+  #fonte dos arquivos de configuracao
   source:
+    #posso colocar o repositorio oci/github/helm
     repoURL: https://github.com/schinaid/web-page-deploy.git
+    #escolha do path que vamos usar 
     path: k8s
+    #posso definir o branch ou tag que vamos usar
     targetRevision: HEAD
+    #recurso para o diretorio
     directory:
+      #se tiver subpastas, ele vai ler todas
       recurse: true
+  #sincronizacao das politicas
+  syncPolicy:
+    #deixa o argocd fazer a sincronizacao sozinho
+    automated:
+      #ao fazer a sincronizacao de forma automatica posso excluir o deploy para que ele fique de acordo com o repositorio
+      prune: true
+      #habilitar a possibilidade de ter deploy vazio
+      allowEmpty: true
+      #posso definir o que incluir ou excluir
       #include: '*'
       #exclude: "nginx/*" 
 
