@@ -31,6 +31,8 @@ spec:
       prune: true
       #habilitar a possibilidade de ter deploy vazio
       allowEmpty: true
+      #opcional: se tiver divergencia na sincronizacao, o argocd vai mostrar mas nao vai sincronizar sozinho
+      selfHeal: false
       #posso definir o que incluir ou excluir
       #include: '*'
       #exclude: "nginx/*" 
