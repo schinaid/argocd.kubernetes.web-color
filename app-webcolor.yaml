@@ -35,7 +35,24 @@ spec:
       selfHeal: false
       #posso definir o que incluir ou excluir
       #include: '*'
-      #exclude: "nginx/*" 
+      #exclude: "nginx/*"
+    #opcoes de sicronizacao como criar namespace e validar o manifesto
+    syncOptions: 
+      #criando namespace caso nao exista
+      - CreateNamespace=true
+      #validandao manifesto para verificar se nao tem erro de sintaxe
+      - Validate=true 
+      #como sao feitas as exclusoes dos objetos que nao sao referenciados
+      - PrunePropagationPolicy=foreground
+      #prune last serve para garantir que os objetos sejam excluidos apos o termino do pod
+      - PruneLast=true
+      #RespectIgnoreDifferences serve para ignorar as diferencas entre o repositorio e o cluster
+      - RespectIgnoreDifferences=true
+      #ApplyOutOfSyncOnly serve para aplicar apenas os objetos que estao fora de sincronia
+      - ApplyOutOfSyncOnly=true
+      #posso definir o que incluir ou excluir
+      #include: '*'
+      #exclude: "nginx/*"
   #destino dos arquivos
   destination:
     #namespace do deploy
